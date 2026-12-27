@@ -33,24 +33,11 @@ nav{display:flex;gap:28px;font-size:16px}
 article p:has(.btn){margin-top:26px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,25vw,310px);gap:clamp(28px,7vw,104px);align-items:center}
-.hero p{color:#c3c9d8}
-.hero .lead{color:var(--ink);font-size:clamp(20px,1.9vw,25px);line-height:1.42;margin:20px 0 14px;max-width:44ch;text-wrap:balance}
+.hero p:not(.lead){color:#c3c9d8}
+.lead{color:var(--ink);font-size:clamp(20px,1.9vw,25px);line-height:1.42;margin:20px 0 14px;max-width:44ch;text-wrap:balance}
 .photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
 
-.ask{padding-top:clamp(16px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
-.ask label{display:block;font-weight:700;font-size:clamp(26px,2.6vw,33px);line-height:1.15;letter-spacing:-.015em;margin-bottom:20px}
-.row{display:flex;gap:10px}
-input{flex:1;height:48px;padding:0 16px;border:2px solid var(--line);border-radius:8px;background:#151924;color:var(--ink);font:17px "Schibsted Grotesk",system-ui,sans-serif}
-.tries{display:flex;flex-wrap:wrap;gap:0 22px;margin:8px 0}
-.tries button{min-height:44px;padding:0;border:0;background:none;color:var(--pale);font:500 17px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
-.tries button:hover{color:#fff}
-#hits{min-height:290px}
-#hits li{padding:16px 0;border-top:1px solid var(--line)}
-#hits li:first-child{border:0;padding-top:0}
-#hits a{font-weight:700}
-#hits p{margin:4px 0 0;font-size:16px;line-height:1.5}
 mark{background:none;color:var(--pale);font-weight:700}
-.note{font-size:15px;color:var(--soft);margin-bottom:0}
 
 #experience,#projects,#skills,#education{border-top:1px solid var(--line)}
 article ul:not(.rules) li,.edu ul li{position:relative;padding-left:20px;margin:10px 0;max-width:64ch}
@@ -102,8 +89,25 @@ footer li{display:grid;grid-template-columns:6em minmax(0,1fr);align-items:cente
 footer span{color:var(--soft)}
 footer a{font-weight:600;padding:8px 0}
 
+.reach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(36px,6vw,88px);align-items:start}
+.reach .lead{margin:0 0 32px;max-width:32ch}
+form{display:grid}
+label{font-weight:600;margin-bottom:8px}
+input,textarea{width:100%;margin-bottom:22px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:#151924;color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+textarea{resize:vertical;min-height:150px}
+input:hover,textarea:hover{border-color:#475069}
+input:focus,textarea:focus{outline:0;border-color:var(--pale)}
+.trap{position:absolute;left:-9999px;width:1px}
+form .btn{justify-self:start}
+.btn:disabled{opacity:.6;cursor:wait}
+#form-status{margin:16px 0 0}
+#form-status:empty{display:none}
+.good{color:#8fe0b0}
+.bad{color:#ffb3a8}
+.note{font-size:15px;color:var(--soft);margin:16px 0 0}
+
 @media(max-width:860px){
-.job,.project,.edu,.pair,.ask{grid-template-columns:minmax(0,1fr)}
+.job,.project,.edu,.pair,.reach{grid-template-columns:minmax(0,1fr)}
 .cover{align-self:auto}
 }
 @media(max-width:640px){

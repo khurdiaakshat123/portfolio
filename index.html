@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=5ff9c214">
+<link rel="stylesheet" href="style.css?v=201d83d6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,28 +44,6 @@
   <img class="photo" src="assets/photo.jpg" alt="Akshat Khurdia in a dark suit and grey tie" width="800" height="800">
 </section>
 
-<section class="band ask" aria-label="Search">
-  <div>
-    <form id="ask-form" role="search">
-      <label for="q">Search my resume</label>
-      <div class="row">
-        <input id="q" name="q" type="search" autocomplete="off" value="Running untrusted code">
-        <button class="btn" type="submit">Search</button>
-      </div>
-    </form>
-    <div class="tries" id="tries" role="group" aria-label="Example searches">
-      <button type="button">AI agents</button>
-      <button type="button">Databases</button>
-      <button type="button">Vector search</button>
-      <button type="button">CGPA</button>
-    </div>
-    <p class="note">Ranked by BM25 in your browser. Every result is a passage from this page; no language model involved.</p>
-  </div>
-  <ol id="hits" aria-live="polite">
-    <li><a href="#intervyn">Intervyn</a><p>Runs and debugs code in 6 languages. Untrusted code is isolated with nsjail.</p></li>
-  </ol>
-</section>
-
 <section class="band" id="experience">
   <h2>Experience</h2>
   <article class="job">
@@ -74,14 +52,14 @@
       <p class="when">May 2026 to July 2026</p>
       <h4>Civic officials database</h4>
       <ul>
-        <li data-k="KVGAI, Civic Data">Wrote a Python scraper with requests and BeautifulSoup that collected data on 1,300+ civic officials from official county portals.</li>
-        <li data-k="KVGAI, Civic Data">Used AI agents and LLM APIs to scan government portals for missing contact details, keeping only results that passed a confidence threshold.</li>
-        <li data-k="KVGAI, Civic Data">Added a text-only DuckDuckGo Lite fallback when search kept hitting IP rate limits. Local website coverage reached 100%.</li>
+        <li>Wrote a Python scraper with requests and BeautifulSoup that collected data on 1,300+ civic officials from official county portals.</li>
+        <li>Used AI agents and LLM APIs to scan government portals for missing contact details, keeping only results that passed a confidence threshold.</li>
+        <li>Added a text-only DuckDuckGo Lite fallback when search kept hitting IP rate limits. Local website coverage reached 100%.</li>
       </ul>
       <h4>Support chatbot</h4>
       <ul>
-        <li data-k="KVGAI, Support Chatbot" data-t="vector search retrieval database">Built a RAG support bot with FastAPI and Supabase pgvector. It searches 1024-dimension Voyage-3 embeddings of the website and answers in under a second.</li>
-        <li data-k="KVGAI, Support Chatbot" data-t="llm anthropic">Connected Claude 3.5 Sonnet to talk with visitors, qualify leads and capture demo requests, with email alerts through the Brevo API.</li>
+        <li>Built a RAG support bot with FastAPI and Supabase pgvector. It searches 1024-dimension Voyage-3 embeddings of the website and answers in under a second.</li>
+        <li>Connected Claude 3.5 Sonnet to talk with visitors, qualify leads and capture demo requests, with email alerts through the Brevo API.</li>
       </ul>
     </div>
     <figure class="cover">
@@ -99,13 +77,13 @@
     <div>
       <h3>Intervyn</h3>
       <p class="when">AI interview and assessment platform. September 2026 to present</p>
-      <p data-k="Intervyn" data-t="database sql">A platform for AI interviews and mock online assessments, built with FastAPI, React 18 and PostgreSQL. Follow-up questions draw on the candidate's own experience and projects.</p>
+      <p>A platform for AI interviews and mock online assessments, built with FastAPI, React 18 and PostgreSQL. Follow-up questions draw on the candidate's own experience and projects.</p>
       <ul>
-        <li data-k="Intervyn" data-t="untrusted sandbox security docker">Runs and debugs code in 6 languages. Untrusted code is isolated with nsjail, which blocks network and host file access.</li>
-        <li data-k="Intervyn" data-t="testing ci untrusted sandbox">Falls back to seccomp alone on hosts that cannot run the jail. GitHub Actions runs 110 regression tests against both setups.</li>
-        <li data-k="Intervyn" data-t="agents ai scoring">Combines LLM evaluation with Pydantic validation and Python scoring, and reports experience and subject knowledge separately.</li>
-        <li data-k="Intervyn" data-t="speech audio memory">Keeps interview context in a summary tree, with voice input, spoken questions and transcript correction.</li>
-        <li data-k="Intervyn" data-t="deployment hosting">Rotates Gemini and Groq keys with usage limits and retries. Deployed on Render and Vercel.</li>
+        <li>Runs and debugs code in 6 languages. Untrusted code is isolated with nsjail, which blocks network and host file access.</li>
+        <li>Falls back to seccomp alone on hosts that cannot run the jail. GitHub Actions runs 110 regression tests against both setups.</li>
+        <li>Combines LLM evaluation with Pydantic validation and Python scoring, and reports experience and subject knowledge separately.</li>
+        <li>Keeps interview context in a summary tree, with voice input, spoken questions and transcript correction.</li>
+        <li>Rotates Gemini and Groq keys with usage limits and retries. Deployed on Render and Vercel.</li>
       </ul>
       <p><a class="btn" href="https://intervyn-ai-interview.vercel.app">Open Intervyn</a></p>
     </div>
@@ -131,13 +109,16 @@
     <div>
       <h3>Twiggy</h3>
       <p class="when">Food ordering for AI assistants. TypeScript, 2026</p>
-      <p data-k="Twiggy" data-t="ai agents tools claude cursor">A food-ordering app with simulated deliveries, whose catalogue, cart and orders are exposed to AI assistants as 12 typed MCP tools. It ships with Genie, a chat agent that orders through the same tools.</p>
+      <p>A food-ordering app with simulated deliveries, whose catalogue, cart and orders are exposed to AI assistants as 12 typed MCP tools. It ships with Genie, a chat agent that orders through the same tools.</p>
       <ul>
-        <li data-k="Twiggy" data-t="ai agents safety security">Diet, allergen, price and confirmation rules are enforced in server code, so a model cannot talk its way past them.</li>
-        <li data-k="Twiggy" data-t="ai agents safety security untrusted">Sentences in restaurant data that read like instructions are removed before they reach a model.</li>
-        <li data-k="Twiggy" data-t="testing evals database postgresql">An eval command runs sample orders end to end and reports success, rule violations, tool calls, latency and cost.</li>
+        <li>Diet, allergen, price and confirmation rules are enforced in server code, so a model cannot talk its way past them.</li>
+        <li>Sentences in restaurant data that read like instructions are removed before they reach a model.</li>
+        <li>An eval command runs sample orders end to end and reports success, rule violations, tool calls, latency and cost.</li>
       </ul>
-      <p><a class="btn" href="https://github.com/khurdiaakshat123/Twiggy">View the code</a></p>
+      <p class="actions">
+        <a class="btn" href="https://twiggy-qnhw.onrender.com">Open Twiggy</a>
+        <a class="btn line" href="https://github.com/khurdiaakshat123/Twiggy">View the code</a>
+      </p>
     </div>
     <figure>
       <figcaption>How one request becomes rules</figcaption>
@@ -155,10 +136,10 @@
     <div>
       <h3>Quantum Networks RAG Chatbot</h3>
       <p class="when">Natural language processing. May 2026 to June 2026</p>
-      <p data-k="Quantum Networks RAG" data-t="vector search retrieval arxiv">Answers questions about quantum networks from 11+ research papers, to cut down manual literature review. Built with LangChain and Streamlit.</p>
+      <p>Answers questions about quantum networks from 11+ research papers, to cut down manual literature review. Built with LangChain and Streamlit.</p>
       <ul>
-        <li data-k="Quantum Networks RAG" data-t="hugging face embeddings database">Creates embeddings locally with all-MiniLM-L6-v2 or Ollama, which saves on API costs, and finds passages by cosine similarity in a Pinecone vector database.</li>
-        <li data-k="Quantum Networks RAG" data-t="llm speed">Streams Llama 3.1 answers from Groq at 250+ tokens per second, with query latency under 500 ms.</li>
+        <li>Creates embeddings locally with all-MiniLM-L6-v2 or Ollama, which saves on API costs, and finds passages by cosine similarity in a Pinecone vector database.</li>
+        <li>Streams Llama 3.1 answers from Groq at 250+ tokens per second, with query latency under 500 ms.</li>
       </ul>
       <p><a class="btn" href="https://github.com/khurdiaakshat123/quantum_arxiv_pipeline">View the code</a></p>
     </div>
@@ -176,12 +157,12 @@
     <article id="rura">
       <h3>RURA Mart</h3>
       <p class="when">Object-oriented programming course. August to November 2025</p>
-      <p data-k="RURA Mart" data-t="frontend web ecommerce database">A React marketplace connecting customers, retailers and wholesalers for local product discovery and ordering. It has order tracking, search across 5+ filters, and stores ranked by location with automatic stock updates. Supabase handles sign-in, listings, stock and ratings.</p>
+      <p>A React marketplace connecting customers, retailers and wholesalers for local product discovery and ordering. It has order tracking, search across 5+ filters, and stores ranked by location with automatic stock updates. Supabase handles sign-in, listings, stock and ratings.</p>
     </article>
     <article id="crisis">
       <h3>Crisis and Emergency Response Database</h3>
       <p class="when">Database systems course. January to March 2026</p>
-      <p data-k="Crisis Response Database" data-t="databases sql dbms">A PostgreSQL database for tracking disaster metrics and the families affected. I turned an EER diagram with 11 connected entities into a normalized schema, with constraints and keys that keep the data consistent.</p>
+      <p>A PostgreSQL database for tracking disaster metrics and the families affected. I turned an EER diagram with 11 connected entities into a normalized schema, with constraints and keys that keep the data consistent.</p>
     </article>
   </div>
 </section>
@@ -189,10 +170,10 @@
 <section class="band" id="skills">
   <h2>Skills</h2>
   <dl class="skills">
-    <div data-k="Skills"><dt>AI and agents</dt><dd>Agentic AI, multi-agent systems, LLM APIs, RAG, LangChain, Hugging Face, Ollama, embeddings, machine learning</dd></div>
-    <div data-k="Skills"><dt>Backend and databases</dt><dd>FastAPI, REST APIs, PostgreSQL, Supabase, pgvector, Pinecone</dd></div>
-    <div data-k="Skills"><dt>Languages</dt><dd>Python, C/C++, Java, SQL</dd></div>
-    <div data-k="Skills"><dt>Data and tools</dt><dd>NumPy, Pandas, Matplotlib, BeautifulSoup, Docker, Git and GitHub, Render, Vercel</dd></div>
+    <div><dt>AI and agents</dt><dd>Agentic AI, multi-agent systems, LLM APIs, RAG, LangChain, Hugging Face, Ollama, embeddings, machine learning</dd></div>
+    <div><dt>Backend and databases</dt><dd>FastAPI, REST APIs, PostgreSQL, Supabase, pgvector, Pinecone</dd></div>
+    <div><dt>Languages</dt><dd>Python, C/C++, Java, SQL</dd></div>
+    <div><dt>Data and tools</dt><dd>NumPy, Pandas, Matplotlib, BeautifulSoup, Docker, Git and GitHub, Render, Vercel</dd></div>
   </dl>
 </section>
 
@@ -202,17 +183,17 @@
     <div>
       <h3>B.E. Computer Science Engineering</h3>
       <p class="when">BITS Pilani, Hyderabad Campus. Expected 2028</p>
-      <p data-k="Education" data-t="college university coursework subjects">Coursework: object-oriented programming, data structures and algorithms, databases, operating systems, machine learning, data mining, data science, probability and statistics, linear algebra.</p>
+      <p>Coursework: object-oriented programming, data structures and algorithms, databases, operating systems, machine learning, data mining, data science, probability and statistics, linear algebra.</p>
       <h4>Certifications and achievements</h4>
       <ul>
-        <li data-k="Certification" data-t="course ml">Supervised Machine Learning: Regression and Classification, Coursera</li>
-        <li data-k="Achievement" data-t="physics olympiad exam">NSEP (IAPT), November 2023: among the top 10% of candidates at the centre</li>
+        <li>Supervised Machine Learning: Regression and Classification, Coursera</li>
+        <li>NSEP (IAPT), November 2023: among the top 10% of candidates at the centre</li>
       </ul>
     </div>
     <dl class="marks">
-      <div data-k="Education" data-t="gpa grades marks score"><dt>CGPA at BITS Pilani</dt> <dd>8.93</dd></div>
-      <div data-k="Education" data-t="exam score"><dt>JEE Advanced 2024, All India Rank</dt> <dd>8274</dd></div>
-      <div data-k="Education" data-t="exam score"><dt>JEE Main 2024, All India Rank</dt> <dd>9116</dd></div>
+      <div><dt>CGPA at BITS Pilani</dt> <dd>8.93</dd></div>
+      <div><dt>JEE Advanced 2024, All India Rank</dt> <dd>8274</dd></div>
+      <div><dt>JEE Main 2024, All India Rank</dt> <dd>9116</dd></div>
     </dl>
   </div>
 </section>
@@ -220,13 +201,32 @@
 
 <footer class="band" id="contact">
   <h2>Contact</h2>
-  <ul data-k="Contact" data-t="phone email reach hire">
+  <div class="reach">
+    <div>
+      <p class="lead">Working on something in AI or data science, or have a role in mind? Send me a message and it will reach my inbox.</p>
+      <ul>
     <li><span>Email</span> <a href="mailto:akshatkhurdia@gmail.com">akshatkhurdia@gmail.com</a></li>
     <li><span>Phone</span> <a href="tel:+917742327831">+91 77423 27831</a></li>
     <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/akshat-khurdia-b742a2323/">akshat-khurdia</a></li>
     <li><span>GitHub</span> <a href="https://github.com/khurdiaakshat123">khurdiaakshat123</a></li>
-  </ul>
+      </ul>
+    </div>
+    <form id="contact-form" action="https://formsubmit.co/akshatkhurdia@gmail.com" method="POST">
+      <label for="c-name">Your name</label>
+      <input id="c-name" name="name" autocomplete="name" maxlength="100" required>
+      <label for="c-email">Your email</label>
+      <input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <label for="c-message">Message</label>
+      <textarea id="c-message" name="message" rows="6" maxlength="5000" required></textarea>
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="Portfolio message">
+      <input type="hidden" name="_template" value="table">
+      <button class="btn" type="submit">Send message</button>
+      <p id="form-status" role="status"></p>
+      <p class="note">Delivered to me by FormSubmit, a form-to-email service.</p>
+    </form>
+  </div>
 </footer>
-<script src="script.js?v=098e5dc5"></script>
+<script src="contact.js?v=de6f8bdd"></script>
 </body>
 </html>
