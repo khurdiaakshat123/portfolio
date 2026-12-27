@@ -15,20 +15,20 @@
       form.elements[data.name ? 'message' : 'name'].focus();
       return;
     }
-    if (data._honey) return;
-    data._subject = `Portfolio message from ${data.name}`;
+    if (data.botcheck) return;
+    data.subject = `Portfolio message from ${data.name}`;
 
     button.disabled = true;
     button.textContent = 'Sending…';
     status.className = '';
-    status.textContent = 'Sending your message. This can take up to a minute, so please keep this page open.';
+    status.textContent = 'Sending your message.';
     try {
-      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
         keepalive: true, // still delivered if they leave the page
-        signal: AbortSignal.timeout(120000) // the service often takes about 45 seconds to confirm
+        signal: AbortSignal.timeout(30000)
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
@@ -44,7 +44,7 @@
       }
       // Keep what they wrote and offer their own mail app instead.
       const link = document.createElement('a');
-      link.href = `mailto:${address}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(data.message)}`;
+      link.href = `mailto:${address}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(data.message)}`;
       link.textContent = 'Send it from your email app';
       status.className = 'bad';
       status.replaceChildren('Your message could not be sent. ', link, ' instead; your text is still here.');

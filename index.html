@@ -211,22 +211,23 @@
     <li><span>GitHub</span> <a href="https://github.com/khurdiaakshat123">khurdiaakshat123</a></li>
       </ul>
     </div>
-    <form id="contact-form" action="https://formsubmit.co/akshatkhurdia@gmail.com" method="POST">
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <label for="c-name">Your name</label>
       <input id="c-name" name="name" autocomplete="name" maxlength="100" required>
       <label for="c-email">Your email</label>
       <input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required>
       <label for="c-message">Message</label>
       <textarea id="c-message" name="message" rows="6" maxlength="5000" required></textarea>
-      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_subject" value="Portfolio message">
-      <input type="hidden" name="_template" value="table">
+      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="bc9347c0-e007-413c-998e-023ca3468c3c">
+      <input type="hidden" name="subject" value="Portfolio message">
+      <input type="hidden" name="from_name" value="Portfolio website">
       <button class="btn" type="submit">Send message</button>
       <p id="form-status" role="status"></p>
-      <p class="note">Delivered to me by FormSubmit, a form-to-email service.</p>
+      <p class="note">Delivered to me by Web3Forms, a form-to-email service.</p>
     </form>
   </div>
 </footer>
-<script src="contact.js?v=e7934e1c"></script>
+<script src="contact.js?v=024a5b87"></script>
 </body>
 </html>
