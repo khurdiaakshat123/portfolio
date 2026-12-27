@@ -21,20 +21,27 @@
     button.disabled = true;
     button.textContent = 'Sending…';
     status.className = '';
-    status.textContent = '';
+    status.textContent = 'Sending your message. This can take up to a minute, so please keep this page open.';
     try {
       const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
-        signal: AbortSignal.timeout(20000)
+        keepalive: true, // still delivered if they leave the page
+        signal: AbortSignal.timeout(120000) // the service often takes about 45 seconds to confirm
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
       form.reset();
       status.className = 'good';
       status.textContent = `Thanks, ${data.name}. Your message has been sent, and I'll reply by email.`;
-    } catch {
+    } catch (error) {
+      if (error.name === 'TimeoutError') {
+        // It may well have been delivered, so don't call it a failure or invite a duplicate.
+        status.className = '';
+        status.textContent = `This is taking longer than usual. Your message has probably been sent, so there's no need to send it again. If you don't hear back, email me at ${address}.`;
+        return;
+      }
       // Keep what they wrote and offer their own mail app instead.
       const link = document.createElement('a');
       link.href = `mailto:${address}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(data.message)}`;
